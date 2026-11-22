@@ -20,6 +20,8 @@ The temperature gradient runs from dim pure blue through cyan, green, and yellow
 
 Keep PredatorSense and the NVIDIA driver installed and their services available. This app has been verified on the PO5-655 with an NVIDIA RTX 4070 SUPER.
 
+Download the standalone Windows executable and double-click it to run the app. A desktop shortcut is optional. [GitHub releases](https://github.com/jmhustead81/predator-lighting/releases/latest)
+
 - Use **Presets** for per-device temperatures, a single sensor across the case, a solid color, or lights off.
 - Use **Individual areas** to choose a source for each fan or the motherboard and preview each area.
 - Minimize the window to keep the app running in the Windows system tray. Click its tray icon to reopen the window, or right-click it and choose **Exit and restore PredatorSense** to stop the app and return lighting control to Acer.
