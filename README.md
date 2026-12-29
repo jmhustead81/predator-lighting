@@ -18,9 +18,9 @@ The temperature gradient runs from dim pure blue through cyan, green, and yellow
 
 ## Use the app
 
-Keep PredatorSense and the NVIDIA driver installed and their services available. This app has been verified on the PO5-655 with an NVIDIA RTX 4070 SUPER.
+Keep PredatorSense and the NVIDIA driver installed and their services available. PredatorSense supplies CPU and system readings. If only the CPU reading is needed from Acer and it fails, the app also tries Libre Hardware Monitor on `127.0.0.1:8085`. This app has been verified on the PO5-655 with an NVIDIA RTX 4070 SUPER.
 
-Download the standalone Windows executable and double-click it to run the app. A desktop shortcut is optional. [GitHub releases](https://github.com/jmhustead81/predator-lighting/releases/latest)
+Download `Predator.Lighting.exe` and double-click it to run the app. A desktop shortcut is optional. [GitHub releases](https://github.com/jmhustead81/predator-lighting/releases/latest)
 
 - Use **Presets** for per-device temperatures, a single sensor across the case, a solid color, or lights off.
 - Use **Individual areas** to choose a source for each fan or the motherboard and preview each area.
@@ -38,4 +38,8 @@ py -3.14 -m venv .venv
 .\build.ps1 -Python .\.venv\Scripts\python.exe
 ```
 
-The build produces `dist\Predator Lighting.exe`. The source GUI can also run directly with `pythonw.exe src\predator_lighting_panel.pyw`. For the command-line interface, run `python src\predator_thermal_rgb.py --help`.
+Use a fresh environment when upgrading from a build that used Pillow and PyStray. The app now loads the bundled ICO file through Windows using pywin32. For source-only use, install `requirements.txt` instead of `requirements-build.txt`.
+
+Run `.\.venv\Scripts\python.exe -m unittest discover -s tests` on Windows to check the tray integration without changing the lights.
+
+The build produces `dist\Predator Lighting.exe`. The source GUI can also run directly with the virtual environment active using `pythonw.exe src\predator_lighting_panel.pyw`. For the command-line interface, activate the environment and run `python src\predator_thermal_rgb.py --help`.
