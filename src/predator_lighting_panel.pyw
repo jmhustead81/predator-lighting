@@ -15,8 +15,7 @@ from types import SimpleNamespace
 import tkinter as tk
 from tkinter import colorchooser, messagebox, ttk
 
-from PIL import Image
-from pystray import Icon, Menu, MenuItem
+from windows_tray import TrayIcon
 
 from predator_thermal_rgb import (
     AREAS, PORT, AcerLighting, LightingConflict, color_for, control, format_reading, lighting_session, read_temperatures,
@@ -403,31 +402,10 @@ class Panel:
         Thread(target=read, daemon=True).start()
 
     def start_tray_icon(self):
-        if ICON_PATH.is_file():
-            with Image.open(ICON_PATH) as icon_file:
-                artwork = icon_file.convert("RGBA")
-        else:
-            artwork = Image.new("RGBA", (32, 32), "#3070FF")
-        menu = Menu(
-            MenuItem("Open Predator Lighting", lambda icon, item: self.tray_events.put("show"), default=True),
-            MenuItem("Exit and restore PredatorSense", lambda icon, item: self.tray_events.put("exit")),
-        )
-        self.tray_icon = Icon("PredatorLighting", artwork, "Predator Lighting", menu)
-
-        def setup(icon):
-            try:
-                icon.visible = True
-                self.tray_events.put("ready")
-            except Exception:
-                self.tray_events.put("unavailable")
-
-        def run_tray():
-            try:
-                self.tray_icon.run(setup=setup)
-            except Exception:
-                self.tray_events.put("unavailable")
-
-        Thread(target=run_tray, name="Predator lighting tray", daemon=True).start()
+        try:
+            self.tray_icon = TrayIcon(ICON_PATH, self.tray_events)
+        except OSError:
+            self.tray_events.put("unavailable")
 
     def show_window(self):
         self.root.deiconify()

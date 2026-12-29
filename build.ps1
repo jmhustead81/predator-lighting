@@ -11,7 +11,6 @@ New-Item -ItemType Directory -Force -Path $build | Out-Null
 
 & $Python -m PyInstaller --noconfirm --onefile --windowed --noupx `
     --name 'Predator Lighting' --icon $icon --add-data "${icon}:." `
-    --hidden-import pystray._win32 `
     --distpath $distribution --workpath (Join-Path $build 'package') --specpath $build $entryPoint
 
 if ($LASTEXITCODE -ne 0) {
